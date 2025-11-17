@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(180deg, #ffe6f2 0%, #ffd1dc 100%);
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 100px;
+        font-size: 36px;
+        color: #d40055;
+        animation: fadeIn 2s ease;
+    }
+
+    p {
+        font-size: 20px;
+        color: #8b0041;
+        margin-top: 10px;
+        animation: fadeIn 3s ease;
+    }
+
+    .photo-container {
+        margin: 40px auto 10px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 5px solid #ff4081;
+        box-shadow: 0 0 30px rgba(255, 64, 129, 0.6);
+        animation: glow 3s ease-in-out infinite alternate, pulse 3s infinite ease-in-out;
+    }
+
+    .photo-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease-in-out;
+    }
+
+    .photo-container:hover img {
+        transform: scale(1.1);
+    }
+
+    @keyframes glow {
+        from { box-shadow: 0 0 15px #ff80ab; }
+        to { box-shadow: 0 0 35px #ff4081; }
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    .heart {
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        background: red;
+        transform: rotate(45deg);
+        animation: floatUp 6s linear infinite;
+    }
+
+    .heart:before, .heart:after {
+        content: "";
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart:before { top: -12px; left: 0; }
+    .heart:after { left: -12px; top: 0; }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+        100% { transform: translateY(-700px) rotate(45deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Happy Princess Day, Chiya 😚💋</h1>
+
+<div class="photo-container">
+    <img src="./chiya.JPG" alt="My Princess Chiya">
+</div>
+
+<p>You’re not just my princess — you’re the magic in my everyday life ❤️</p><br>
+
+<p>
+Tere bina sab kuch adhoora lagta hai,<br>
+Teri muskurahat mein mera sukoon basa hai 💫<br>
+Tu meri <b>cutiepie</b> ho, meri <b>rasmalai</b> — sabse meethi aadat meri 🍯<br>
+Kabhi kabhi <b>ziddi</b> ho jaati ho, par wahi zidd toh meri jaan le leti hai 😘<br>
+Tera har nakhra, har baat… dil ko chhoo jaati hai 💞<br>
+Tu jitni caring hai, utni hi meri pyaari <b>Mahisaur</b> bhi 😍<br>
+Har pal tu paas rahe, bas yahi dua hai mere dil se 💖<br>
+</p><br>
+
+<p>
+Tere ishq ne mujhe pagal sa bana diya,<br>
+Tere bina ab ek lamha bhi jeena mushkil hai,<br>
+Zindagi ki har subah, har shaam sirf <b>tumse</b> hai 🌙✨
+</p>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        heart.style.background = ["#ff4b5c", "#ff80ab", "#ff1744", "#ff6f91"][Math.floor(Math.random() * 4)];
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
