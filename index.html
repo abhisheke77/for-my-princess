@@ -1,138 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For My Princess ❤️</title>
-
 <style>
-    body {
-        margin: 0;
-        padding: 0;
-        background: linear-gradient(180deg, #ffe6f2 0%, #ffd1dc 100%);
-        font-family: "Poppins", sans-serif;
-        overflow: hidden;
-        text-align: center;
+    :root{
+        --bg1: #ffe6f2;
+        --bg2: #ffd1dc;
+        --accent: #d40055;
+        --text: #8b0041;
+        --frame: #ff4081;
     }
 
-    h1 {
-        margin-top: 100px;
-        font-size: 36px;
-        color: #d40055;
-        animation: fadeIn 2s ease;
+    /* page basics */
+    html,body{
+        height:100%;
+        margin:0;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+        color:var(--text);
+        display:flex;
+        align-items:flex-start;
+        justify-content:center;
+        padding:32px 16px;
+        box-sizing:border-box;
     }
 
-    p {
-        font-size: 20px;
-        color: #8b0041;
-        margin-top: 10px;
-        animation: fadeIn 3s ease;
+    /* container to keep content centered and constrained */
+    .wrap{
+        max-width:820px;
+        width:100%;
+        text-align:center;
+        margin: 0 auto;
+        padding-bottom:40px;
     }
 
-    .photo-container {
-        margin: 40px auto 10px;
-        width: 200px;
-        height: 200px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 5px solid #ff4081;
-        box-shadow: 0 0 30px rgba(255, 64, 129, 0.6);
-        animation: glow 3s ease-in-out infinite alternate, pulse 3s infinite ease-in-out;
+    /* responsive headings and text using clamp */
+    h1{
+        margin: 26px 0 12px;
+        font-size: clamp(22px, 5.2vw, 36px);
+        color: var(--accent);
+        line-height:1.05;
+        animation: fadeIn 900ms ease;
     }
 
-    .photo-container img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.8s ease-in-out;
+    p.lead{
+        margin:0 auto 18px;
+        font-size: clamp(15px, 3.4vw, 20px);
+        color: var(--text);
+        max-width:760px;
+        animation: fadeIn 1200ms ease;
     }
 
-    .photo-container:hover img {
-        transform: scale(1.1);
+    /* photo container — responsive size */
+    .photo-container{
+        margin: 18px auto;
+        width: clamp(140px, 32vw, 200px);
+        height: clamp(140px, 32vw, 200px);
+        border-radius:50%;
+        overflow:hidden;
+        border: 5px solid var(--frame);
+        box-shadow: 0 0 30px rgba(255,64,129,0.45);
+        display:inline-block;
+        animation: glow 3s ease-in-out infinite alternate;
+        transition: transform .35s ease;
+        -webkit-backface-visibility: hidden;
     }
 
-    @keyframes glow {
-        from { box-shadow: 0 0 15px #ff80ab; }
-        to { box-shadow: 0 0 35px #ff4081; }
+    /* don't apply hover scale on touch devices */
+    @media (hover: hover) and (pointer: fine) {
+        .photo-container:hover { transform: scale(1.03); }
     }
 
-    @keyframes pulse {
-        0% { transform: scale(1); }
-        50% { transform: scale(1.05); }
-        100% { transform: scale(1); }
+    .photo-container img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        display:block;
+        -o-object-fit:cover;
+        transition: transform .8s ease;
     }
 
-    .heart {
-        position: absolute;
-        width: 25px;
-        height: 25px;
-        background: red;
-        transform: rotate(45deg);
-        animation: floatUp 6s linear infinite;
+    /* body text (poem) */
+    .poem{
+        font-size: clamp(14px, 3.2vw, 18px);
+        color: var(--text);
+        line-height:1.45;
+        max-width:760px;
+        margin:8px auto 24px;
+        word-break:break-word;
     }
 
-    .heart:before, .heart:after {
-        content: "";
-        position: absolute;
-        width: 25px;
-        height: 25px;
-        background: red;
-        border-radius: 50%;
+    /* floating hearts styling (small by default) */
+    .heart{
+        position:absolute;
+        width:22px;
+        height:22px;
+        transform:rotate(45deg);
+        pointer-events:none;
+        z-index: 1;
     }
+    .heart:before, .heart:after{
+        content:"";
+        position:absolute;
+        width:22px;
+        height:22px;
+        border-radius:50%;
+    }
+    .heart:before { top:-11px; left:0; }
+    .heart:after  { left:-11px; top:0; }
 
-    .heart:before { top: -12px; left: 0; }
-    .heart:after { left: -12px; top: 0; }
-
+    /* keyframes */
     @keyframes floatUp {
         0% { transform: translateY(0) rotate(45deg); opacity: 1; }
         100% { transform: translateY(-700px) rotate(45deg); opacity: 0; }
     }
-
     @keyframes fadeIn {
-        from {opacity: 0;}
-        to {opacity: 1;}
+        from{ opacity:0; transform: translateY(6px); }
+        to{ opacity:1; transform: translateY(0); }
+    }
+    @keyframes glow {
+        from{ box-shadow: 0 0 12px rgba(255,128,171,0.6); }
+        to  { box-shadow: 0 0 30px rgba(255,64,129,0.9); }
+    }
+
+    /* layout adjustments for very small screens */
+    @media (max-width:420px){
+        body{ padding:18px 12px; }
+        .wrap{ padding-bottom:24px; }
+        .heart{ width:18px;height:18px; }
+        .heart:before,.heart:after{ width:18px;height:18px; top:-9px; left:0; }
+    }
+
+    /* respect user's reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+        .heart { animation: none !important; opacity: .9 !important; transform: scale(.95); }
+        .photo-container { animation: none; }
+        h1,p, .poem { animation: none; }
     }
 </style>
 </head>
-
 <body>
+  <div class="wrap" role="main" aria-label="For My Princess">
+    <h1>Happy Princess Day, Chiya 😚💋</h1>
 
-<h1>Happy Princess Day, Chiya 😚💋</h1>
+    <div class="photo-container" aria-hidden="false">
+      <!-- Put the image file (chiya.JPG) in the same folder as this HTML -->
+      <img src="./chiya.JPG" alt="Chiya holding flowers">
+    </div>
 
-<div class="photo-container">
-    <img src="./chiya.JPG" alt="My Princess Chiya">
-</div>
+    <p class="lead">You’re not just my princess — you’re the magic in my everyday life ❤️</p>
 
-<p>You’re not just my princess — you’re the magic in my everyday life ❤️</p><br>
-
-<p>
-Tere bina sab kuch adhoora lagta hai,<br>
-Teri muskurahat mein mera sukoon basa hai 💫<br>
-Tu meri <b>cutiepie</b> ho, meri <b>rasmalai</b> — sabse meethi aadat meri 🍯<br>
-Kabhi kabhi <b>ziddi</b> ho jaati ho, par wahi zidd toh meri jaan le leti hai 😘<br>
-Tera har nakhra, har baat… dil ko chhoo jaati hai 💞<br>
-Tu jitni caring hai, utni hi meri pyaari <b>Mahisaur</b> bhi 😍<br>
-Har pal tu paas rahe, bas yahi dua hai mere dil se 💖<br>
-</p><br>
-
-<p>
-Tere ishq ne mujhe pagal sa bana diya,<br>
-Tere bina ab ek lamha bhi jeena mushkil hai,<br>
-Zindagi ki har subah, har shaam sirf <b>tumse</b> hai 🌙✨
-</p>
+    <div class="poem" aria-live="polite">
+      Tere bina sab kuch adhoora lagta hai,<br>
+      Teri muskurahat mein mera sukoon basa hai 💫<br>
+      Tu meri <b>cutiepie</b> ho, meri <b>rasmalai</b> — sabse meethi aadat meri 🍯<br>
+      Kabhi kabhi <b>ziddi</b> ho jaati ho, par wahi zidd toh meri jaan le leti hai 😘<br>
+      Tera har nakhra, har baat… dil ko chhoo jaati hai 💞<br>
+      Tu jitni caring hai, utni hi meri pyaari <b>Mahisaur</b> bhi 😍<br>
+      Har pal tu paas rahe, bas yahi dua hai mere dil se 💖<br>
+    </div>
+  </div>
 
 <script>
-    function createHeart() {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.style.left = Math.random() * window.innerWidth + "px";
-        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
-        heart.style.background = ["#ff4b5c", "#ff80ab", "#ff1744", "#ff6f91"][Math.floor(Math.random() * 4)];
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 7000);
-    }
-    setInterval(createHeart, 300);
-</script>
+/* Floating hearts: adapt count & speed for mobile vs desktop for performance */
+(function(){
+    const isSmall = window.innerWidth <= 420;
+    const interval = isSmall ? 500 : 300;    // fewer hearts on small screens
+    const life = isSmall ? 4500 : 7000;      // shorter life on small screens
 
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function createHeart(){
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        const size = (window.innerWidth <= 420) ? rand(12,18) : rand(18,26);
+        heart.style.width = size+'px';
+        heart.style.height = size+'px';
+        heart.style.left = (Math.random() * (window.innerWidth - size)) + 'px';
+
+        const bg = ['#ff4b5c','#ff80ab','#ff1744','#ff6f91'];
+        const color = bg[Math.floor(Math.random()*bg.length)];
+        heart.style.background = color;
+        heart.style.setProperty('--c', color);
+        heart.style.animation = `floatUp ${rand(4.5,7.5)}s linear forwards`;
+        heart.style.opacity = 1;
+        heart.style.transform = 'rotate(45deg)';
+
+        // pseudo elements color via inline background on :before/:after not possible,
+        // so create two small circles to emulate the rounded top of heart
+        const c1 = document.createElement('span');
+        const c2 = document.createElement('span');
+        [c1,c2].forEach(sp=>{
+            sp.style.position='absolute';
+            sp.style.width=(size)+'px';
+            sp.style.height=(size)+'px';
+            sp.style.borderRadius='50%';
+            sp.style.background=color;
+            sp.style.left=(sp===c1? '0px' : (-size)+'px');
+            sp.style.top=( -size/2 )+'px';
+            heart.appendChild(sp);
+        });
+
+        document.body.appendChild(heart);
+        setTimeout(()=> heart.remove(), life);
+    }
+
+    // reduce motion if user prefers reduced-motion
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduced){
+        const timer = setInterval(createHeart, interval);
+        // stop after a while to save battery on small devices
+        if(isSmall) setTimeout(()=> clearInterval(timer), 120000);
+    }
+})();
+</script>
 </body>
 </html>
